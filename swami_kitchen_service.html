@@ -29,3 +29,4 @@ function renderCart(){const c=copy[lang],selected=Object.keys(qty).filter(k=>qty
 function sendOrder(){const c=copy[lang],lines=Object.keys(qty).filter(k=>qty[k]>0).map(k=>`${names[k][lang]} x ${qty[k]} ${c.piece} = ₹${qty[k]*prices[k]}`),total=Object.keys(qty).reduce((s,k)=>s+qty[k]*prices[k],0);const msg=(lang==='mr'?'नमस्कार स्वामी किचन सर्व्हिस,\nमला खालील ऑर्डर द्यायची आहे:\n':'Hello Swami Kitchen Service,\nI would like to place this order:\n')+lines.join('\n')+'\n'+c.total+': ₹'+total+'\n'+(lang==='mr'?'कृपया ऑर्डरची पुष्टी करा.':'Please confirm my order.');window.open('https://wa.me/919623859777?text='+encodeURIComponent(msg),'_blank','noopener');}
 document.getElementById('year').textContent=new Date().getFullYear();renderCart();
 </script></body></html>
+ 
